@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blogs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Blog Manager</h1>
+    <span>Welcome, <%= user.email %></span>
+    <a href="/logout">Logout</a>
+  </header>
+  <main>
+    <h2>Blogs</h2>
+    <a href="/blogs/new">New Blog</a>
+    <ul>
+      <% blogs.forEach(blog => { %>
+        <li>
+          <p><%= blog.blogContent %></p>
+          <p>Author: <%= blog.author %></p>
+          <p>Created: <%= blog.createdAt %></p>
+          <% if (blog.author === user.email) { %>
+            <a href="/blogs/<%= blog._id %>/edit">Edit</a>
+          <% } %>
+        </li>
+      <% }); %>
+    </ul>
+  </main>
+</body>
+</html>

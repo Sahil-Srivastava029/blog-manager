@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Blog</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Blog Manager</h1>
+    <span>Welcome, <%= user.email %></span>
+    <a href="/logout">Logout</a>
+  </header>
+  <main>
+    <h2>New Blog</h2>
+    <form action="/blogs" method="POST">
+      <label for="blogContent">Blog Content:</label>
+      <textarea id="blogContent" name="blogContent" required></textarea>
+      <button type="submit">Create</button>
+    </form>
+    <a href="/blogs">Back</a>
+  </main>
+</body>
+</html>
